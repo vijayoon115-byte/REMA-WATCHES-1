@@ -83,8 +83,14 @@ export function Footer() {
               <br />
               {SITE_CONFIG.countryLabel}
             </p>
-            <p className="mt-2 text-xs text-[#9D8D80]">
-              Phone: {SITE_CONFIG.contactPhonePlaceholder}
+            <p className="mt-2 text-xs text-[#C7B8AC] tabular-nums">
+              Phone:{' '}
+              <a
+                href={SITE_CONFIG.contactPhoneHref}
+                className="hover:text-[#F2A679] transition-colors underline underline-offset-4 decoration-[#FAF8F4]/25 hover:decoration-[#F2A679]"
+              >
+                {SITE_CONFIG.contactPhoneDisplay}
+              </a>
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#C7B8AC]">

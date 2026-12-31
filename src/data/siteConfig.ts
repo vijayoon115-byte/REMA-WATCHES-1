@@ -36,9 +36,10 @@ export const SITE_CONFIG = {
   countryLabel: 'India',
 
   // Leave placeholders clearly labelled — replace with real business details later.
-  contactPhoneDisplay: 'Add phone number in siteConfig.ts',
-  contactPhonePlaceholder: '+91 XXXXX XXXXX',
-  whatsappNumber: '', // e.g., '9198XXXXXXXX' (country code + digits, no + or spaces)
+  contactPhoneDisplay: '+91 94592 85777',
+  contactPhoneHref: 'tel:+919459285777',
+  contactPhonePlaceholder: '+91 94592 85777',
+  whatsappNumber: '919459285777',
   whatsappDefaultMessage:
     'Hello Momos Center! I would like to ask about today’s menu and opening hours.',
 

@@ -28,19 +28,9 @@ export function LocationAndContact() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [error, setError] = useState<string>('');
   const [submitted, setSubmitted] = useState(false);
-  const [whatsappNotice, setWhatsappNotice] = useState(false);
-
-  const hasConfiguredWhatsapp = SITE_CONFIG.whatsappNumber.trim().length >= 10;
-
-  const handleWhatsappClick = () => {
-    if (hasConfiguredWhatsapp) {
-      const encoded = encodeURIComponent(SITE_CONFIG.whatsappDefaultMessage);
-      const url = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/\D/g, '')}?text=${encoded}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      setWhatsappNotice(true);
-    }
-  };
+  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+    SITE_CONFIG.whatsappDefaultMessage
+  )}`;
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -126,11 +116,16 @@ export function LocationAndContact() {
                   <Phone className="w-4 h-4 text-[#D9621C] mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-[#1E140F]">Phone</dt>
-                    <dd className="text-[#5C4A3F] mt-0.5 tabular-nums">
-                      {SITE_CONFIG.contactPhonePlaceholder}
+                    <dd className="mt-0.5 tabular-nums">
+                      <a
+                        href={SITE_CONFIG.contactPhoneHref}
+                        className="text-[#2B1C14] font-medium hover:text-[#D9621C] transition-colors underline underline-offset-4 decoration-[#D4C7B5] hover:decoration-[#D9621C]"
+                      >
+                        {SITE_CONFIG.contactPhoneDisplay}
+                      </a>
                     </dd>
                     <dd className="text-xs text-[#7B665A] mt-0.5">
-                      Replace placeholder in site configuration with your shop number.
+                      Tap to call directly for menu or directions.
                     </dd>
                   </div>
                 </div>
@@ -195,40 +190,36 @@ export function LocationAndContact() {
                 Say Hello to Momos Center
               </h2>
               <p className="mt-4 text-sm sm:text-base text-[#5C4A3F] leading-relaxed">
-                Have a question about today’s menu, directions near Fatehpur, or group snack orders? Send us a quick message or reach out on WhatsApp once the shop number is configured.
+                Have a question about today’s menu, directions near Fatehpur, or group snack orders? Send us a quick message, give us a call, or reach out directly on WhatsApp.
               </p>
 
               <div className="mt-8 space-y-4">
                 <div className="rounded-2xl bg-white border border-[#E6DDD0] p-5">
                   <p className="text-xs font-medium text-[#7B665A]">WhatsApp Quick Chat</p>
-                  <p className="mt-1 text-sm text-[#3E2F26]">
-                    {hasConfiguredWhatsapp
-                      ? `Connected to +${SITE_CONFIG.whatsappNumber}`
-                      : 'Configurable WhatsApp number (not added yet)'}
+                  <p className="mt-1 text-sm text-[#3E2F26] tabular-nums">
+                    Connected to {SITE_CONFIG.contactPhoneDisplay}
                   </p>
-                  <button
-                    type="button"
-                    onClick={handleWhatsappClick}
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#1E6E46] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#175737] transition-colors whitespace-nowrap shrink-0"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Message on WhatsApp</span>
-                  </button>
-
-                  {whatsappNotice && !hasConfiguredWhatsapp && (
-                    <p
-                      role="status"
-                      className="mt-3 text-xs leading-relaxed text-[#7A3F1A] bg-[#FAF1EA] border border-[#EED5C1] rounded-xl px-3.5 py-2.5"
-                    >
-                      Add your shop’s WhatsApp number to <code className="font-semibold">whatsappNumber</code> inside <code className="font-semibold">src/data/siteConfig.ts</code> (for example, <code className="font-semibold">9198XXXXXXXX</code>) to activate direct WhatsApp chats.
-                    </p>
-                  )}
+                  </a>
                 </div>
 
                 <div className="rounded-2xl bg-white border border-[#E6DDD0] p-5 text-sm">
                   <p className="text-xs font-medium text-[#7B665A]">Business Contact &amp; Hours</p>
                   <p className="mt-2 font-medium text-[#1E140F] tabular-nums">
-                    Phone: {SITE_CONFIG.contactPhonePlaceholder}
+                    Phone:{' '}
+                    <a
+                      href={SITE_CONFIG.contactPhoneHref}
+                      className="hover:text-[#D9621C] transition-colors underline underline-offset-4 decoration-[#D4C7B5] hover:decoration-[#D9621C]"
+                    >
+                      {SITE_CONFIG.contactPhoneDisplay}
+                    </a>
                   </p>
                   <p className="mt-1 text-[#5C4A3F]">
                     Hours: {SITE_CONFIG.openingHours.hours}
