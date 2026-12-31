@@ -1,0 +1,6 @@
+{
+  "name": "Momos Center",
+  "description": "Local quick-service food shop in Fatehpur area near Dharamshala, Himachal Pradesh serving fresh momos, crispy samosas, and hot soup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
